@@ -1,0 +1,16 @@
+[global]
+developmentMode = false
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 2
+
+[theme]
+base = "light"
+primaryColor = "#14665b"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f6f5"
+textColor = "#172c31"
+font = "sans serif"

@@ -1,0 +1,13 @@
+{
+  "model": {
+    "name": "qwen3:4b",
+    "ollama_version": "0.40.19",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "quantization": "Q4_K_M"
+  },
+  "real_model_web_requests": 3,
+  "cancel_kept_version_zero": true,
+  "confirmed_version": 1,
+  "reopened_new_assignment": true,
+  "status": "passed"
+}

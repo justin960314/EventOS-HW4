@@ -1,0 +1,102 @@
+[
+  {
+    "id": "E01", "focus": "同崗位的新指派者", "context": "S03 在第二次事件前已恢復可出席。",
+    "steps": [
+      {"request": "S03 下午兩點的報到工作無法出席，請幫我找人代班。", "status": "proposed", "candidates": ["S04"], "confirm": "S04"},
+      {"request": "S04 14:00 缺席，請找人代班", "status": "proposed", "candidates": ["S03"]}
+    ]
+  },
+  {
+    "id": "E02", "focus": "同崗位的舊指派失效",
+    "steps": [
+      {"request": "S03 在 P05 缺席，請找替補", "status": "proposed", "candidates": ["S04"], "confirm": "S04"},
+      {"request": "S03 在 P05 缺席，請找替補", "status": "clarification", "error_code": "assignment_not_found"}
+    ]
+  },
+  {
+    "id": "E03", "focus": "同時段排除忙碌人員",
+    "steps": [
+      {"request": "S03 在 P05 缺席，請找替補", "status": "proposed", "candidates": ["S04"], "confirm": "S04"},
+      {"request": "S02 在 P06 缺席，請找替補", "status": "proposed", "candidates": ["S09", "S11"], "confirm": "S09"},
+      {"request": "S02 在 P06 缺席，請找替補", "status": "clarification", "error_code": "assignment_not_found"}
+    ]
+  },
+  {
+    "id": "E04", "focus": "重疊時段候選人換手", "context": "S02 已恢復可出席，可接替另一崗位。",
+    "steps": [
+      {"request": "S02 在 P06 缺席，請找替補", "status": "proposed", "candidates": ["S04", "S09", "S11"], "confirm": "S04"},
+      {"request": "S03 在 P05 缺席，請找替補", "status": "proposed", "candidates": ["S02"], "confirm": "S02"},
+      {"request": "S03 在 P05 缺席，請找替補", "status": "clarification", "error_code": "assignment_not_found"}
+    ]
+  },
+  {
+    "id": "E05", "focus": "新接待指派可定位", "context": "S04 已恢復可出席。",
+    "steps": [
+      {"request": "S04 在 P03 缺席，請找替補", "status": "proposed", "candidates": ["S02", "S09", "S11"], "confirm": "S02"},
+      {"request": "S02 在 P03 缺席，請找替補", "status": "proposed", "candidates": ["S04", "S09", "S11"]}
+    ]
+  },
+  {
+    "id": "E06", "focus": "器材原指派移除",
+    "steps": [
+      {"request": "S12 在 P12 缺席，請找替補", "status": "proposed", "candidates": ["S07"], "confirm": "S07"},
+      {"request": "S12 在 P12 缺席，請找替補", "status": "clarification", "error_code": "assignment_not_found"}
+    ]
+  },
+  {
+    "id": "E07", "focus": "跨組衝突排除攝影替補",
+    "steps": [
+      {"request": "S10 在 P10 缺席，請找替補", "status": "proposed", "candidates": ["S11"], "confirm": "S11"},
+      {"request": "S09 在 P11 缺席，請找替補", "status": "proposed", "candidates": ["S02", "S04"]}
+    ]
+  },
+  {
+    "id": "E08", "focus": "跨組釋出器材候選", "context": "S09 已恢復可出席，可接替另一崗位。",
+    "steps": [
+      {"request": "S09 在 P11 缺席，請找替補", "status": "proposed", "candidates": ["S02", "S04", "S11"], "confirm": "S04"},
+      {"request": "S12 在 P12 缺席，請找替補", "status": "proposed", "candidates": ["S07", "S09"]}
+    ]
+  },
+  {
+    "id": "E09", "focus": "精確時間定位新報到指派", "context": "S05 已恢復可出席。",
+    "steps": [
+      {"request": "S05 在 P01 缺席，請找替補", "status": "proposed", "candidates": ["S02", "S03", "S04"], "confirm": "S03"},
+      {"request": "S03 13:00 無法出席，請找替補", "status": "proposed", "candidates": ["S02", "S04", "S05"]}
+    ]
+  },
+  {
+    "id": "E10", "focus": "取消原提案仍可找到原指派",
+    "steps": [
+      {"request": "S03 在 P05 缺席，請找替補", "status": "proposed", "candidates": ["S04"], "cancel": true},
+      {"request": "S03 在 P05 缺席，請找替補", "status": "proposed", "candidates": ["S04"]}
+    ]
+  },
+  {
+    "id": "E11", "focus": "相鄰不重疊的班次",
+    "steps": [
+      {"request": "S04 在 P03 缺席，請找替補", "status": "proposed", "candidates": ["S02", "S09", "S11"], "confirm": "S02"},
+      {"request": "S03 在 P05 缺席，請找替補", "status": "proposed", "candidates": ["S04"]}
+    ]
+  },
+  {
+    "id": "E12", "focus": "無替補仍正確回報",
+    "steps": [
+      {"request": "S07 在 P02 缺席，請找替補", "status": "proposed", "candidates": ["S09", "S12"], "confirm": "S12"},
+      {"request": "S06 在 P09 缺席，請找替補", "status": "no_replacement"}
+    ]
+  },
+  {
+    "id": "E13", "focus": "查詢整份最新排班",
+    "steps": [
+      {"request": "S03 在 P05 缺席，請找替補", "status": "proposed", "candidates": ["S04"], "confirm": "S04"},
+      {"request": "檢查目前排班", "status": "inspected", "hard_issues": [], "shortages": []}
+    ]
+  },
+  {
+    "id": "E14", "focus": "已產生且未確認的方案",
+    "steps": [
+      {"request": "S03 在 P05 缺席，請找替補", "status": "proposed", "candidates": ["S04"]},
+      {"request": "S04 在 P05 缺席，請找替補", "status": "clarification", "error_code": "assignment_not_found"}
+    ]
+  }
+]

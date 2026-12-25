@@ -1,0 +1,22 @@
+{
+  "image": "localhost/eventos:hw4-public",
+  "public_version": true,
+  "image_id": "df7bcef922426b53df457b6377a8457efbec70f94a885523660e7f29454837c9",
+  "podman": "6.1.4",
+  "host_binding": "127.0.0.1:8514 -> 8501",
+  "model_cloud_disabled": true,
+  "web_home_http": 200,
+  "web_health_http": 200,
+  "browser": "Google Chrome",
+  "real_model_trace_mode": "llm",
+  "painted_chart": true,
+  "edited_request_cleared_proposal": true,
+  "initial_version": 0,
+  "confirmed_version": 1,
+  "version_after_container_restart": 1,
+  "confirmed_assignment": {
+    "position_id": "P05",
+    "staff_id": "S04"
+  },
+  "browser_errors": []
+}

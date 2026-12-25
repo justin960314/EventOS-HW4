@@ -1,0 +1,27 @@
+{
+  "image": "localhost/eventos:hw3-audit",
+  "image_id": "a646279091925961422f2e95dc35051a2e3c9dfd9ae75ef0e9585f19e74bb7ec",
+  "model": {
+    "name": "qwen3:4b",
+    "ollama_version": "0.40.19",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "quantization": "Q4_K_M"
+  },
+  "ollama_cloud_disabled": true,
+  "http_home": 200,
+  "http_health": 200,
+  "offline_cli_exit_code": 6,
+  "offline_cli_status": "model_error",
+  "browser_confirmed_version": 1,
+  "browser_reload_version": 1,
+  "volume_restore_version": 1,
+  "restored_volume_writable_version": 2,
+  "final_image_id": "95fafcf49dc4ed8d5eb1bbafcca6737d80febef190e21a549929710e72d62274",
+  "final_image_real_model_cli": true,
+  "final_image_tests_passed": 94,
+  "final_test_image_id": "da4022ccfa9da0112397a904e002fd25b0167fdbc6d1050ff68cd2f049f1685f",
+  "csv_uploads_in_browser": 4,
+  "downloaded_trace_model_route": "llm",
+  "final_image_source_matches_experiment": true,
+  "browser_upload_limit_mb": 2
+}

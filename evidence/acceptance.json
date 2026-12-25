@@ -1,0 +1,555 @@
+{
+  "runtime": {
+    "system": "Linux",
+    "python": "3.12.16",
+    "model": {
+      "name": "qwen3:4b",
+      "ollama_version": "0.40.19",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "quantization": "Q4_K_M"
+    },
+    "recorded_at": "2026-12-25T18:54:55.530041+00:00"
+  },
+  "summary": {
+    "passed": 18,
+    "total": 18
+  },
+  "measurements": {
+    "first_web_ms": 11484.68,
+    "followup_agent_ms": [
+      2454.66,
+      3392.21,
+      2405.56
+    ],
+    "rule_demo_100_median_ms": 0.033,
+    "model_web_trace": [
+      {
+        "stage": "User Input",
+        "request": "S03 下午兩點的報到工作無法出席，請幫我找人代班。"
+      },
+      {
+        "stage": "Decision",
+        "message": "收到模型的工具選擇，交由本機流程檢核。",
+        "mode": "llm",
+        "action": "replace"
+      },
+      {
+        "stage": "Decision",
+        "message": "已定位既有指派，先檢查排班，再依崗位完整時段篩選替補。",
+        "staff_id": "S03",
+        "position_id": "P05"
+      },
+      {
+        "stage": "Tool Call",
+        "tool": "inspect_roster",
+        "input": {
+          "dataset": "本次載入的四份 CSV"
+        }
+      },
+      {
+        "stage": "Observation",
+        "tool": "inspect_roster",
+        "result": {
+          "staff_count": 12,
+          "position_count": 15,
+          "assignment_count": 16,
+          "hard_issues": [],
+          "shortages": []
+        },
+        "elapsed_ms": 0.07
+      },
+      {
+        "stage": "Tool Call",
+        "tool": "find_replacements",
+        "input": {
+          "absent_id": "S03",
+          "position_id": "P05",
+          "affected_at": [
+            "2026-11-20T14:00:00+08:00",
+            "2026-11-20T14:00:01+08:00"
+          ]
+        }
+      },
+      {
+        "stage": "Observation",
+        "tool": "find_replacements",
+        "result": {
+          "position_id": "P05",
+          "start_at": "2026-11-20T14:00:00+08:00",
+          "end_at": "2026-11-20T15:00:00+08:00",
+          "required_skill": "報到",
+          "candidates": [
+            "S04"
+          ],
+          "excluded": [
+            {
+              "staff_id": "S01",
+              "codes": [
+                "skill_mismatch"
+              ],
+              "reasons": [
+                "人員缺少崗位要求的技能。"
+              ]
+            },
+            {
+              "staff_id": "S02",
+              "codes": [
+                "time_conflict"
+              ],
+              "reasons": [
+                "同一人有重疊排班。"
+              ]
+            },
+            {
+              "staff_id": "S03",
+              "codes": [
+                "absent_person"
+              ],
+              "reasons": [
+                "此人為本次缺席人員。"
+              ]
+            },
+            {
+              "staff_id": "S05",
+              "codes": [
+                "unavailable"
+              ],
+              "reasons": [
+                "可出席時段未涵蓋整個崗位。"
+              ]
+            },
+            {
+              "staff_id": "S06",
+              "codes": [
+                "skill_mismatch"
+              ],
+              "reasons": [
+                "人員缺少崗位要求的技能。"
+              ]
+            },
+            {
+              "staff_id": "S07",
+              "codes": [
+                "skill_mismatch",
+                "time_conflict"
+              ],
+              "reasons": [
+                "人員缺少崗位要求的技能。",
+                "同一人有重疊排班。"
+              ]
+            },
+            {
+              "staff_id": "S08",
+              "codes": [
+                "skill_mismatch",
+                "time_conflict"
+              ],
+              "reasons": [
+                "人員缺少崗位要求的技能。",
+                "同一人有重疊排班。"
+              ]
+            },
+            {
+              "staff_id": "S09",
+              "codes": [
+                "skill_mismatch"
+              ],
+              "reasons": [
+                "人員缺少崗位要求的技能。"
+              ]
+            },
+            {
+              "staff_id": "S10",
+              "codes": [
+                "skill_mismatch"
+              ],
+              "reasons": [
+                "人員缺少崗位要求的技能。"
+              ]
+            },
+            {
+              "staff_id": "S11",
+              "codes": [
+                "skill_mismatch"
+              ],
+              "reasons": [
+                "人員缺少崗位要求的技能。"
+              ]
+            },
+            {
+              "staff_id": "S12",
+              "codes": [
+                "skill_mismatch"
+              ],
+              "reasons": [
+                "人員缺少崗位要求的技能。"
+              ]
+            }
+          ],
+          "message": "已找到初步候選人。"
+        },
+        "elapsed_ms": 0.05
+      },
+      {
+        "stage": "Decision",
+        "message": "逐一驗證候選方案。",
+        "candidate_count": 1
+      },
+      {
+        "stage": "Tool Call",
+        "tool": "validate_plan",
+        "input": {
+          "absent_id": "S03",
+          "position_id": "P05",
+          "replacement_id": "S04"
+        }
+      },
+      {
+        "stage": "Observation",
+        "tool": "validate_plan",
+        "result": {
+          "replacement_id": "S04",
+          "valid": true,
+          "codes": [],
+          "new_hard_issues": [],
+          "target_shortage": null,
+          "remaining_hard_issue_count": 0,
+          "remaining_shortage_count": 0,
+          "remove": {
+            "position_id": "P05",
+            "staff_id": "S03"
+          },
+          "add": {
+            "position_id": "P05",
+            "staff_id": "S04"
+          },
+          "message": "通過方案驗證。"
+        },
+        "elapsed_ms": 0.21
+      },
+      {
+        "stage": "Decision",
+        "message": "依驗證結果產生調度建議。",
+        "valid_count": 1,
+        "rejected_count": 0
+      },
+      {
+        "stage": "Final",
+        "status": "proposed",
+        "message": "P05 有 1 個通過驗證的替補方案，各方案擇一採用。"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "requirement": "FR-01 / FR-08",
+      "input": "讀取網頁示範資料並渲染 v0 看板",
+      "expected": {
+        "工作人員": "12",
+        "崗位": "15",
+        "已滿足的最低人力": "16 / 16",
+        "缺員人次": "0",
+        "時段列": 15
+      },
+      "actual": {
+        "工作人員": "12",
+        "崗位": "15",
+        "已滿足的最低人力": "16 / 16",
+        "缺員人次": "0",
+        "時段列": 15
+      },
+      "pass": true
+    },
+    {
+      "id": "F02",
+      "requirement": "FR-02 / FR-08",
+      "input": "P13 需求 2 人，移除 S08 指派",
+      "expected": [
+        1,
+        2,
+        1,
+        "缺員"
+      ],
+      "actual": [
+        1,
+        2,
+        1,
+        "缺員"
+      ],
+      "pass": true
+    },
+    {
+      "id": "F03",
+      "requirement": "FR-02",
+      "input": "同時指派 S04 到 14:00–15:00 的 P05 與 P06",
+      "expected": [
+        [
+          "P05",
+          "P06"
+        ]
+      ],
+      "actual": [
+        [
+          "P05",
+          "P06"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "F04",
+      "requirement": "FR-02 / FR-08",
+      "input": "S01 缺 P01 報到技能；S05 只能值勤到 14:30，P05 到 15:00",
+      "expected": [
+        [
+          "S01",
+          "skill_mismatch"
+        ],
+        [
+          "S05",
+          "unavailable"
+        ]
+      ],
+      "actual": [
+        [
+          "S01",
+          "skill_mismatch"
+        ],
+        [
+          "S05",
+          "unavailable"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "F05",
+      "requirement": "FR-08",
+      "input": "新增合格 S07 到 P12，P12 多派 1 人",
+      "expected": [
+        2,
+        1,
+        0
+      ],
+      "actual": [
+        2,
+        1,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "F06",
+      "requirement": "FR-08",
+      "input": "P05 上傳 UTC 時間，換算後跨午夜",
+      "expected": [
+        "2026-11-21 23:30:00+08:00",
+        "2026-11-22 00:30:00+08:00",
+        3600000
+      ],
+      "actual": [
+        "2026-11-21 23:30:00+08:00",
+        "2026-11-22 00:30:00+08:00",
+        3600000
+      ],
+      "pass": true
+    },
+    {
+      "id": "F07",
+      "requirement": "FR-01",
+      "input": "staff.csv 缺少 skills 欄",
+      "expected": "missing_columns",
+      "actual": "missing_columns",
+      "pass": true
+    },
+    {
+      "id": "F08",
+      "requirement": "FR-03 / FR-04",
+      "input": "S03 下午兩點報到工作缺席，網頁執行調度",
+      "expected": [
+        "llm",
+        "proposed",
+        [
+          "S04"
+        ]
+      ],
+      "actual": [
+        "llm",
+        "proposed",
+        [
+          "S04"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "F09",
+      "requirement": "FR-05 / FR-06",
+      "input": "同一調度的執行追蹤與方案驗證",
+      "expected": [
+        [
+          "inspect_roster",
+          "find_replacements",
+          "validate_plan"
+        ],
+        [
+          true
+        ],
+        true
+      ],
+      "actual": [
+        [
+          "inspect_roster",
+          "find_replacements",
+          "validate_plan"
+        ],
+        [
+          true
+        ],
+        true
+      ],
+      "pass": true
+    },
+    {
+      "id": "F10",
+      "requirement": "FR-07",
+      "input": "顯示替補建議後尚未確認",
+      "expected": [
+        0,
+        "S03"
+      ],
+      "actual": [
+        0,
+        "S03"
+      ],
+      "pass": true
+    },
+    {
+      "id": "F11",
+      "requirement": "FR-07",
+      "input": "取消替補方案",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "F12",
+      "requirement": "FR-07 / FR-08",
+      "input": "確認 S04 接替並檢查同頁看板",
+      "expected": [
+        1,
+        "S04",
+        1,
+        true
+      ],
+      "actual": [
+        1,
+        "S04",
+        1,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "id": "F13",
+      "requirement": "FR-07",
+      "input": "重送相同 operation_id",
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "id": "F14",
+      "requirement": "FR-07",
+      "input": "舊版 v0 換新 operation_id 再送出",
+      "expected": [
+        "stale_version",
+        1
+      ],
+      "actual": [
+        "stale_version",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "id": "F15",
+      "requirement": "FR-03 / FR-07",
+      "input": "重開 SQLite 後調度 P05 新指派人員 S04",
+      "expected": [
+        1,
+        "llm",
+        "proposed",
+        [
+          "S03"
+        ]
+      ],
+      "actual": [
+        1,
+        "llm",
+        "proposed",
+        [
+          "S03"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "F16",
+      "requirement": "FR-04",
+      "input": "P09 導播 S06 缺席，其他人均無導播技能",
+      "expected": [
+        "llm",
+        "no_replacement",
+        []
+      ],
+      "actual": [
+        "llm",
+        "no_replacement",
+        []
+      ],
+      "pass": true
+    },
+    {
+      "id": "F17",
+      "requirement": "FR-03",
+      "input": "S03 有兩班，需求未給時段或崗位",
+      "expected": [
+        "clarification",
+        []
+      ],
+      "actual": [
+        "clarification",
+        []
+      ],
+      "pass": true
+    },
+    {
+      "id": "F18",
+      "requirement": "FR-07 / 錯誤處理",
+      "input": "以未開啟的本機連接埠模擬 Ollama 離線",
+      "expected": [
+        "model_error",
+        1
+      ],
+      "actual": [
+        "model_error",
+        1
+      ],
+      "pass": true
+    }
+  ]
+}

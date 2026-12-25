@@ -1,0 +1,1414 @@
+{
+  "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "router": "ollama",
+    "model": {
+      "name": "qwen3:4b",
+      "ollama_version": "0.40.19",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "quantization": "Q4_K_M"
+    },
+    "model_output": "structured_tool_selection"
+  },
+  "dataset_sha256": "0107d8302010117f2c9c03b6ec4879b3bff1c3f85d845817f9ba93491c672257",
+  "baseline_sha256": {
+    "agent.py": "1627d8b34fd4db67137b77dd0376f5761d50f6255d0a5168482aee3128cd2b11",
+    "roster.py": "68378ac03946655024bdd3d33e8a8f5ab7f16b7c581aa63aa2a4384da26039bb",
+    "tools.py": "ec283b840ad3bd7c0ac8fcaba983cc25b7e938cbbc86eaf32e9880b6981fa779"
+  },
+  "baseline_verified_against_hw2": true,
+  "after_sha256": {
+    "src/app.py": "17c9f2b2e6a3c5f34ba03123e78fe3207639b865a2ba324dff37cb2cd4efa566",
+    "src/eventos/__init__.py": "2ba9175a6dd05d85c81a6f291e2c328cf1e584c8b6b4093f53a699d4e480a5dd",
+    "src/eventos/__main__.py": "4e86c9f41bb07c16f1689466c6b4d33da6ea33405526e7d7189389c656603670",
+    "src/eventos/agent.py": "a2ceee6b641165c5aff8893b1a810df640aa0b2e8f4cc49a35c3b1de986a8c88",
+    "src/eventos/llm.py": "d8fee75d2e692873dd3eef405fc0dcc710d625614d7eeff9f80f3cef0b498ff5",
+    "src/eventos/roster.py": "89427a12948fe017c2e435200efc0656fe8c6ecb1c0030af9f4b3433a859272c",
+    "src/eventos/state.py": "b91843b640f83f0d586572ec9f533b3bc320afb637e0221fb349ea4b9e2e5163",
+    "src/eventos/tools.py": "ec283b840ad3bd7c0ac8fcaba983cc25b7e938cbbc86eaf32e9880b6981fa779"
+  },
+  "summary": {
+    "scenario_count": 14,
+    "routing": {
+      "before": {
+        "llm": 30
+      },
+      "after": {
+        "llm": 30
+      }
+    },
+    "all_events": {
+      "total": 30,
+      "before_pass": 19,
+      "after_pass": 30
+    },
+    "followup_events": {
+      "total": 16,
+      "before_pass": 5,
+      "after_pass": 16
+    },
+    "followup_sequences": {
+      "total": 14,
+      "before_pass": 5,
+      "after_pass": 14
+    },
+    "confirmed_changes": {
+      "total": 14,
+      "persisted_exactly": 14,
+      "without_hard_issues": 14,
+      "without_shortages": 14
+    },
+    "unconfirmed_steps": {
+      "total": 16,
+      "unchanged": 16
+    }
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "focus": "同崗位的新指派者",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S03 下午兩點的報到工作無法出席，請幫我找人代班。",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E01-1",
+              "position_id": "P05",
+              "absent_id": "S03",
+              "replacement_id": "S04",
+              "confirmed_at": "2026-12-03T16:10:35+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S04 14:00 缺席，請找人代班",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S03"
+            ]
+          },
+          "before": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S03"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "focus": "同崗位的舊指派失效",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E02-1",
+              "position_id": "P05",
+              "absent_id": "S03",
+              "replacement_id": "S04",
+              "confirmed_at": "2026-12-03T16:10:37+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "focus": "同時段排除忙碌人員",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E03-1",
+              "position_id": "P05",
+              "absent_id": "S03",
+              "replacement_id": "S04",
+              "confirmed_at": "2026-12-03T16:10:38+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S02 在 P06 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S09",
+              "S11"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04",
+              "S09",
+              "S11"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S09",
+              "S11"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 2,
+              "operation_id": "E03-2",
+              "position_id": "P06",
+              "absent_id": "S02",
+              "replacement_id": "S09",
+              "confirmed_at": "2026-12-03T16:10:39+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 2
+        },
+        {
+          "step": 3,
+          "request": "S02 在 P06 缺席，請找替補",
+          "expected": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04",
+              "S09",
+              "S11"
+            ]
+          },
+          "after": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 2,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 2
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "focus": "重疊時段候選人換手",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S02 在 P06 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04",
+              "S09",
+              "S11"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04",
+              "S09",
+              "S11"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04",
+              "S09",
+              "S11"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E04-1",
+              "position_id": "P06",
+              "absent_id": "S02",
+              "replacement_id": "S04",
+              "confirmed_at": "2026-12-03T16:10:40+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S02"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S02"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 2,
+              "operation_id": "E04-2",
+              "position_id": "P05",
+              "absent_id": "S03",
+              "replacement_id": "S02",
+              "confirmed_at": "2026-12-03T16:10:41+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 2
+        },
+        {
+          "step": 3,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 2,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 2
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "focus": "新接待指派可定位",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S04 在 P03 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S09",
+              "S11"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S09",
+              "S11"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S09",
+              "S11"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E05-1",
+              "position_id": "P03",
+              "absent_id": "S04",
+              "replacement_id": "S02",
+              "confirmed_at": "2026-12-03T16:10:42+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S02 在 P03 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04",
+              "S09",
+              "S11"
+            ]
+          },
+          "before": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04",
+              "S09",
+              "S11"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "focus": "器材原指派移除",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S12 在 P12 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S07"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S07"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S07"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E06-1",
+              "position_id": "P12",
+              "absent_id": "S12",
+              "replacement_id": "S07",
+              "confirmed_at": "2026-12-03T16:10:44+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S12 在 P12 缺席，請找替補",
+          "expected": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S07"
+            ]
+          },
+          "after": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "focus": "跨組衝突排除攝影替補",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S10 在 P10 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S11"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S11"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S11"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E07-1",
+              "position_id": "P10",
+              "absent_id": "S10",
+              "replacement_id": "S11",
+              "confirmed_at": "2026-12-03T16:10:46+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S09 在 P11 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S04",
+              "S11"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "focus": "跨組釋出器材候選",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S09 在 P11 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S04",
+              "S11"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S04",
+              "S11"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S04",
+              "S11"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E08-1",
+              "position_id": "P11",
+              "absent_id": "S09",
+              "replacement_id": "S04",
+              "confirmed_at": "2026-12-03T16:10:47+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S12 在 P12 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S07",
+              "S09"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S07"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S07",
+              "S09"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "focus": "精確時間定位新報到指派",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S05 在 P01 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S03",
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S03",
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S03",
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E09-1",
+              "position_id": "P01",
+              "absent_id": "S05",
+              "replacement_id": "S03",
+              "confirmed_at": "2026-12-03T16:10:49+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S03 13:00 無法出席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S04",
+              "S05"
+            ]
+          },
+          "before": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S04",
+              "S05"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": false,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "focus": "取消原提案仍可找到原指派",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "cancel",
+          "unchanged": true,
+          "version_after_step": 0
+        },
+        {
+          "step": 2,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 0
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "focus": "相鄰不重疊的班次",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S04 在 P03 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S09",
+              "S11"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S09",
+              "S11"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S02",
+              "S09",
+              "S11"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E11-1",
+              "position_id": "P03",
+              "absent_id": "S04",
+              "replacement_id": "S02",
+              "confirmed_at": "2026-12-03T16:10:52+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "focus": "無替補仍正確回報",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S07 在 P02 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S09",
+              "S12"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S09",
+              "S12"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S09",
+              "S12"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E12-1",
+              "position_id": "P02",
+              "absent_id": "S07",
+              "replacement_id": "S12",
+              "confirmed_at": "2026-12-03T16:10:53+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "S06 在 P09 缺席，請找替補",
+          "expected": {
+            "status": "no_replacement"
+          },
+          "before": {
+            "status": "no_replacement"
+          },
+          "after": {
+            "status": "no_replacement"
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "focus": "查詢整份最新排班",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "confirm",
+          "confirmation": {
+            "change": {
+              "version": 1,
+              "operation_id": "E13-1",
+              "position_id": "P05",
+              "absent_id": "S03",
+              "replacement_id": "S04",
+              "confirmed_at": "2026-12-03T16:10:55+08:00"
+            },
+            "persisted_exactly": true,
+            "hard_issues": [],
+            "shortages": []
+          },
+          "version_after_step": 1
+        },
+        {
+          "step": 2,
+          "request": "檢查目前排班",
+          "expected": {
+            "status": "inspected",
+            "hard_issues": [],
+            "shortages": []
+          },
+          "before": {
+            "status": "inspected",
+            "hard_issues": [],
+            "shortages": []
+          },
+          "after": {
+            "status": "inspected",
+            "hard_issues": [],
+            "shortages": []
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "inspect"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "inspect"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 1,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 1
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "focus": "已產生且未確認的方案",
+      "steps": [
+        {
+          "step": 1,
+          "request": "S03 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "after": {
+            "status": "proposed",
+            "candidates": [
+              "S04"
+            ]
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 0
+        },
+        {
+          "step": 2,
+          "request": "S04 在 P05 缺席，請找替補",
+          "expected": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "after": {
+            "status": "clarification",
+            "error_code": "assignment_not_found"
+          },
+          "before_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "after_route": {
+            "mode": "llm",
+            "action": "replace"
+          },
+          "before_pass": true,
+          "after_pass": true,
+          "version_before_request": 0,
+          "action": "none",
+          "unchanged": true,
+          "version_after_step": 0
+        }
+      ]
+    }
+  ]
+}
